@@ -260,20 +260,9 @@ document.addEventListener('DOMContentLoaded', () => {
             if (closest !== activeIdx) { activeIdx = closest; update(); }
         }, { passive: true });
 
-        // Wheel: vertical wheel moves cards horizontally while the
-        // carousel can still move. At either edge the page keeps
-        // scrolling vertically, so vertical scroll is never trapped.
-        scroller.addEventListener('wheel', (e) => {
-            // Native horizontal gestures (trackpad pan, shift+wheel)
-            if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
-
-            const goingNext = e.deltaY > 0;
-            const canMove = goingNext ? activeIdx < total - 1 : activeIdx > 0;
-            if (!canMove) return; // at an edge → let the page scroll normally
-
-            e.preventDefault();
-            scroller.scrollLeft += e.deltaY * 0.6;
-        }, { passive: false });
+        // Vertical wheel always scrolls the page. The carousel is moved with
+        // its arrows, dots, touch/trackpad pan or Shift+wheel (native
+        // horizontal scrolling), so hovering a card never traps the page.
 
         // Initialize — center first slide
         const first = slides[0];

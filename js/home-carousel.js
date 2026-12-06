@@ -54,6 +54,10 @@ if (carousel) {
     carousel.querySelector("[data-cf-next]")?.addEventListener("click", () => go(current + 1));
 
     slides.forEach((slide, i) => {
+        // Stop the browser's native image drag so swipe gestures work.
+        const image = slide.querySelector("img");
+        if (image) image.draggable = false;
+
         slide.addEventListener("click", (event) => {
             if (slide.classList.contains("is-active")) return;
             event.preventDefault();
@@ -73,12 +77,47 @@ if (carousel) {
             }
         });
 
+        /* Horizontal trackpad pan and Shift+wheel move the carousel.
+           A plain vertical wheel is left alone so the page still scrolls. */
+        let wheelLocked = false;
+
+        stage.addEventListener("wheel", (event) => {
+            if (event.ctrlKey) return; // pinch-zoom, not navigation
+
+            const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+            if (!horizontal && !event.shiftKey) return;
+
+            event.preventDefault();
+            if (wheelLocked) return;
+
+            const delta = horizontal ? event.deltaX : event.deltaY;
+            if (Math.abs(delta) < 4) return;
+
+            wheelLocked = true;
+            go(current + (delta > 0 ? 1 : -1));
+            window.setTimeout(() => {
+                wheelLocked = false;
+            }, 380);
+        }, { passive: false });
+
         let startX = null;
         let startY = null;
+        let dragged = false;
 
         stage.addEventListener("pointerdown", (event) => {
+            if (event.button !== undefined && event.button !== 0) return;
             startX = event.clientX;
             startY = event.clientY;
+            dragged = false;
+        });
+
+        stage.addEventListener("pointermove", (event) => {
+            if (startX === null) return;
+            const dx = event.clientX - startX;
+            const dy = event.clientY - startY;
+            if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+                dragged = true;
+            }
         });
 
         stage.addEventListener("pointerup", (event) => {
@@ -88,12 +127,23 @@ if (carousel) {
             startX = null;
             if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
                 go(current + (dx < 0 ? 1 : -1));
+            } else {
+                dragged = false;
             }
         });
 
         stage.addEventListener("pointercancel", () => {
             startX = null;
+            dragged = false;
         });
+
+        // After a swipe, don't let the release fire the card link.
+        stage.addEventListener("click", (event) => {
+            if (!dragged) return;
+            event.preventDefault();
+            event.stopPropagation();
+            dragged = false;
+        }, true);
     }
 
     render();
