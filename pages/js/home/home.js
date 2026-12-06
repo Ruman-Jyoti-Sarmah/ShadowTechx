@@ -2,6 +2,7 @@ import "../shared/shared.js";
 import "../../../js/navbar.js";
 import "../../../js/site-pages.js";
 import "../../../scroll-reveal.js";
+import "../../../js/home-carousel.js";
 
 const proofCounters = document.querySelectorAll(".home-proof-number [data-count]");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
