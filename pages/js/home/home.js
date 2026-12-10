@@ -4,6 +4,33 @@ import "../../../js/site-pages.js";
 import "../../../scroll-reveal.js";
 import "../../../js/home-carousel.js";
 
+const heroVideo = document.querySelector(".home-hero-video-media");
+
+if (heroVideo) {
+    const heroSection = document.querySelector("#hero");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const setHeroVideoState = (isVisible) => {
+        if (!isVisible || reduceMotion.matches) {
+            heroVideo.pause();
+        } else {
+            heroVideo.play().catch(() => {
+                // Autoplay can be blocked; the first frame still shows.
+            });
+        }
+    };
+
+    if (heroSection && "IntersectionObserver" in window) {
+        const heroObserver = new IntersectionObserver(
+            (entries) => setHeroVideoState(entries[0].isIntersecting),
+            { threshold: 0.05 }
+        );
+        heroObserver.observe(heroSection);
+    } else {
+        setHeroVideoState(true);
+    }
+}
+
 const proofCounters = document.querySelectorAll(".home-proof-number [data-count]");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const counterDuration = 1800;

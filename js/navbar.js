@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ['Desktop Software', 'pages/html/desktop-software-development/desktop-software-development.html'],
     ['E-commerce', 'pages/html/ecommerce-development/ecommerce-development.html'],
     ['AI Solutions', 'pages/html/ai-solutions/ai-solutions.html'],
+    ['Video & Photo Editing', 'pages/html/editing/editing.html'],
     ['All Services', 'pages/html/services/services.html']
   ];
   const mainLinks = [
@@ -64,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
   serviceButton.setAttribute('aria-expanded', 'false');
   serviceButton.setAttribute('aria-haspopup', 'true');
   serviceButton.setAttribute('aria-controls', 'desktop-services-menu');
-  serviceButton.innerHTML = 'Services<span class="nav-service-count" aria-hidden="true">6</span><span class="nav-chevron" aria-hidden="true"></span>';
+  serviceButton.innerHTML = 'Services<span class="nav-service-count" aria-hidden="true">7</span><span class="nav-chevron" aria-hidden="true"></span>';
   if (services.some(([, href]) => isCurrentPage(href))) {
     serviceButton.setAttribute('aria-current', 'page');
   }
@@ -95,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
   mobileServiceButton.className = 'mobile-services-toggle';
   mobileServiceButton.setAttribute('aria-expanded', 'false');
   mobileServiceButton.setAttribute('aria-controls', 'mobile-services-menu');
-  mobileServiceButton.innerHTML = 'Services<span class="nav-service-count" aria-hidden="true">6</span><span class="nav-chevron" aria-hidden="true"></span>';
+  mobileServiceButton.innerHTML = 'Services<span class="nav-service-count" aria-hidden="true">7</span><span class="nav-chevron" aria-hidden="true"></span>';
   if (services.some(([, href]) => isCurrentPage(href))) {
     mobileServiceButton.setAttribute('aria-current', 'page');
   }

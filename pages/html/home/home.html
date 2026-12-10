@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Shadow Techx is a technology and digital solutions company in Assam, India. We build websites, apps, AI features and business software, with engineering, creative and business teams in-house."
+      content="Shadow Techx is a technology and digital solutions company in Assam, India. We build websites, apps, AI features and business software, and our creative team handles video and photo editing."
     />
 
     <title>Shadow Techx | Websites, apps and software from Assam</title>
@@ -23,11 +23,9 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="css/site-background.css" />
   </head>
   <body>
-    <!-- 3D Animated Background -->
-    <canvas id="bg-3d" aria-hidden="true"></canvas>
-
     <header class="main-header">
       <div class="container">
         <a
@@ -94,15 +92,28 @@
       </div>
     </div>
 
-    <section id="hero" class="hero">
+    <section id="hero" class="hero home-hero-video">
+      <video
+        class="home-hero-video-media"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        aria-hidden="true"
+      >
+        <source src="homehero.mp4" type="video/mp4" />
+      </video>
+      <span class="home-hero-video-shade" aria-hidden="true"></span>
       <div class="container">
         <div class="hero-content">
           <p class="tagline">SHADOW TECHX &nbsp;·&nbsp; ASSAM, INDIA</p>
           <h1>Real software, built by <span class="highlight">real people.</span></h1>
           <p class="subtitle">
-            A technology and digital solutions company from Assam. We build
-            websites, apps and business software &mdash; and you talk to the
-            people actually building it, not a sales team.
+            A technology and digital solutions company from Assam. Our
+            specialist teams build websites, apps and business software &mdash;
+            led by the founders, and you talk to the people actually doing the
+            work, not a sales team.
           </p>
           <div class="hero-actions">
             <a href="pages/html/contact/contact.html" class="btn btn-primary"
@@ -158,7 +169,7 @@
               >
               <span class="home-proof-copy"
                 ><span>Founders leading it</span
-                ><span>On every project</span></span
+                ><span>Our team does the build</span></span
               >
             </div>
             <div class="home-proof-item">
@@ -179,7 +190,7 @@
               <strong class="home-proof-number">Direct</strong>
               <span class="home-proof-copy"
                 ><span>No account manager</span
-                ><span>Straight to the developer</span></span
+                ><span>Straight to the team</span></span
               >
             </div>
             <div class="home-proof-item">
@@ -208,7 +219,7 @@
               >
               <span class="home-proof-copy"
                 ><span>Founders leading it</span
-                ><span>On every project</span></span
+                ><span>Our team does the build</span></span
               >
             </div>
             <div class="home-proof-item">
@@ -229,7 +240,7 @@
               <strong class="home-proof-number">Direct</strong>
               <span class="home-proof-copy"
                 ><span>No account manager</span
-                ><span>Straight to the developer</span></span
+                ><span>Straight to the team</span></span
               >
             </div>
             <div class="home-proof-item">
@@ -250,12 +261,13 @@
       <div class="container">
         <p class="home-eyebrow" data-reveal>WHAT WE DO</p>
         <h2 class="home-section-title" data-reveal>
-          Six things we're good at.
+          Seven things we're good at.
         </h2>
         <p class="home-section-intro" data-reveal>
-          Most of our work is a website, an app, or a tool that replaces a
-          spreadsheet. If your project is something else, ask anyway &mdash;
-          we'll tell you honestly if it's not our thing.
+          Most of our work is a website, an app, a tool that replaces a
+          spreadsheet, or the video and photos that go with it. If your project
+          is something else, ask anyway &mdash; we'll tell you honestly if it's
+          not our thing.
         </p>
       </div>
 
@@ -358,9 +370,23 @@
             ></a>
           </div>
         </article>
+        <article class="service-slide">
+          <div class="service-card-large">
+            <span class="service-num">07</span>
+            <div class="service-icon"><i class="fas fa-film"></i></div>
+            <h4>Video &amp; photo editing</h4>
+            <p>
+              Reels, launch films and product photos. Our creative team cuts,
+              colours and retouches &mdash; the founders lead the project.
+            </p>
+            <a
+              href="pages/html/editing/editing.html"
+              class="service-link"
+              >More on editing <i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+        </article>
       </div>
-
-      <!-- Navigation: arrows + dots -->
       <div class="services-nav" data-reveal>
         <button
           type="button"
@@ -541,15 +567,16 @@
           <p class="home-eyebrow">ABOUT SHADOW TECHX</p>
           <h2 class="home-section-title">A company, not a middleman.</h2>
           <p>
-            Shadow Techx is a technology and digital solutions company founded
-            by Ruman Jyoti Sarmah and Amlan Phukan, based in Assam, India. We
+            Shadow Techx is a technology and digital solutions company owned and
+            led by Ruman Jyoti Sarmah and Amlan Phukan, based in Assam, India. We
             started it because we kept seeing businesses pay agency prices for
             work that was made by someone they never spoke to.
           </p>
           <p>
-            Under the founders, our engineering, creative, AI and business teams
-            work on the same projects &mdash; so design, code and delivery don't
-            get handed between three different companies.
+            Our engineering, creative, AI and business teams do the building on
+            every project, with the founders leading that work and staying
+            accountable &mdash; so design, code and delivery don't get handed
+            between three different companies.
           </p>
           <a class="home-text-link" href="pages/html/about/about.html#team"
             >Meet the team <i class="fas fa-arrow-right"></i
@@ -833,6 +860,11 @@
                   >AI solutions</a
                 >
               </li>
+              <li>
+                <a href="pages/html/editing/editing.html"
+                  >Video &amp; photo editing</a
+                >
+              </li>
             </ul>
           </div>
           <div>
@@ -886,7 +918,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script type="module" src="pages/js/home/home.js"></script>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="3d-bg.js"></script>
+    <script src="js/site-background.js"></script>
   </body>
 </html>
