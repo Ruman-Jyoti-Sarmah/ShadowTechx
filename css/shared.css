@@ -110,6 +110,10 @@ a:hover { color: var(--c-purple); }
   box-shadow: var(--shadow-glow);
 }
 .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 40px -16px rgba(124,58,237,0.45); }
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active,
+.btn-primary:visited { color: var(--c-white); }
 .btn-primary:active { transform: translateY(0); }
 .btn-outline {
   background: transparent; color: var(--c-ink); border-color: var(--c-border-strong);

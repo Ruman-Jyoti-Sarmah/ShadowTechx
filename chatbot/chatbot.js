@@ -22,7 +22,8 @@ const serviceDetails = [
   ["custom software", "custom software", "Admin panels, stock systems, billing, staff tools. Basically the proper version of whatever spreadsheet you're using now.", assetUrl("../pages/html/custom-software-development/custom-software-development.html")],
   ["desktop", "desktop apps", "For work that needs the actual machine: files on disk, printers, scanners, barcode readers, or no internet.", assetUrl("../pages/html/desktop-software-development/desktop-software-development.html")],
   ["e-commerce", "online stores", "Catalogue, cart, checkout and payments with Razorpay, Stripe or UPI. Including the boring parts like order emails and stock.", assetUrl("../pages/html/ecommerce-development/ecommerce-development.html")],
-  ["ai", "AI features", "Small, specific jobs: search your documents, draft routine replies, sort messages. We only add it where it saves real time.", assetUrl("../pages/html/ai-solutions/ai-solutions.html")]
+  ["ai", "AI features", "Small, specific jobs: search your documents, draft routine replies, sort messages. We only add it where it saves real time.", assetUrl("../pages/html/ai-solutions/ai-solutions.html")],
+  ["editing", "video & photo editing", "Reels, launch films, event highlights and product photos. Our creative team edits, retouches and captions \u2014 the founders lead the project.", assetUrl("../pages/html/editing/editing.html")]
 ];
 
 const quickAnswers = [
@@ -32,8 +33,8 @@ const quickAnswers = [
   },
   {
     matches: /\b(service|services|what do you build|what do you offer|capabilit)\b/i,
-    text: "Six things: websites, mobile apps, custom software, desktop apps, online stores, and small AI features. Most projects end up being one of the first three.",
-    link: ["See all six", servicesUrl]
+    text: "Seven things: websites, mobile apps, custom software, desktop apps, online stores, small AI features, and video & photo editing. Most projects end up being one of the first three.",
+    link: ["See all seven", servicesUrl]
   },
   {
     matches: /\b(price|pricing|cost|budget|quote|how much|rate|estimate)\b/i,
@@ -67,7 +68,7 @@ const quickAnswers = [
   },
   {
     matches: /\b(team|founder|founders|who are you|about shadow|about you)\b/i,
-    text: "Shadow Techx was founded by Ruman Jyoti Sarmah and co-founded by Amlan Phukan. Under them we have four teams: technical, creative, AI & innovation, and business & management. Ruman leads client projects; Amlan leads engineering delivery.",
+    text: "Shadow Techx is owned and led by Ruman Jyoti Sarmah and Amlan Phukan. Our four specialist teams do the build: technical, creative, AI & innovation, and business & management. Ruman leads client projects; Amlan leads engineering delivery.",
     link: ["Meet the team", aboutUrl + "#team"]
   },
   {

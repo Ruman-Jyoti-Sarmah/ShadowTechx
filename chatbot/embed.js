@@ -43,6 +43,7 @@
           <button type="button" data-question="Do you build mobile apps for iOS and Android?">Do you build mobile apps?</button>
           <button type="button" data-question="How long does a project take?">How long does a project take?</button>
           <button type="button" data-question="Who owns the code after launch?">Who owns the code?</button>
+          <button type="button" data-question="Do you do video and photo editing?">Do you do video and photo editing?</button>
           <button type="button" data-question="Can I see your work?">Can I see your work?</button>
         </div>
       </div>

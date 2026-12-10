@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Site-wide background video (background.mp4)
+   Replaces the old 3D canvas / particle / purple background animations
+   on every page with one fixed, continuously looping video layer.
+   ========================================================================== */
+
+html.site-bg-ready,
+html.site-bg-ready body {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+.site-bg-video,
+.site-bg-veil {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.site-bg-video {
+    z-index: -3;
+    object-fit: cover;
+    object-position: center;
+    background: #f4f6fa;
+    filter: saturate(1.05) contrast(1.02);
+}
+
+.site-bg-veil {
+    z-index: -2;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(251, 252, 254, 0.46) 0%,
+            rgba(251, 252, 254, 0.34) 42%,
+            rgba(251, 252, 254, 0.56) 100%
+        );
+}
+
+/* Dark cinematic intro page (index.html) keeps its light-on-dark type. */
+html.site-bg-dark {
+    background-color: #12031f;
+}
+
+html.site-bg-dark .site-bg-veil {
+    /* Barely-there scrim: the video is meant to be seen. Only the edges
+       darken, so the type in the middle still has something to sit on. */
+    background:
+        radial-gradient(
+            ellipse 84% 76% at 50% 42%,
+            rgba(10, 2, 20, 0) 0%,
+            rgba(10, 2, 20, 0.14) 72%,
+            rgba(10, 2, 20, 0.46) 100%
+        ),
+        linear-gradient(180deg, rgba(10, 2, 20, 0.08), rgba(10, 2, 20, 0.24));
+}
+
+/* Keep the intro type readable over the moving video without dimming it. */
+html.site-bg-dark .eyebrow,
+html.site-bg-dark .tagline {
+    color: #ffffff;
+    text-shadow:
+        0 1px 3px rgba(5, 1, 12, 0.95),
+        0 4px 20px rgba(5, 1, 12, 0.8);
+}
+
+/* The intro page's own purple stage is no longer needed. */
+html.site-bg-ready .purple-bg,
+html.site-bg-ready #particles-js,
+html.site-bg-ready .cinematic-overlay,
+html.site-bg-ready #bg-3d {
+    display: none !important;
+}

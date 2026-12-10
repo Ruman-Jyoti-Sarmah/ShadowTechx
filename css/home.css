@@ -2,6 +2,84 @@
     padding: 150px 0 92px;
 }
 
+/* Home page hero video background */
+.hero.home-hero-video {
+    position: relative;
+    overflow: hidden;
+    background: #07101c;
+    isolation: isolate;
+}
+
+.hero.home-hero-video .container {
+    position: relative;
+    z-index: 1;
+}
+
+.home-hero-video-media {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 38%;
+    pointer-events: none;
+    filter: saturate(1.08) contrast(1.02);
+}
+
+.home-hero-video-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(251, 252, 254, 0.98) 0%,
+            rgba(251, 252, 254, 0.96) 34%,
+            rgba(251, 252, 254, 0.88) 52%,
+            rgba(251, 252, 254, 0.48) 76%,
+            rgba(251, 252, 254, 0.18) 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(251, 252, 254, 0.18) 0%,
+            transparent 28%,
+            transparent 66%,
+            #fbfcfe 100%
+        );
+}
+
+.hero.home-hero-video .hero-content {
+    animation: home-hero-from-left 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero.home-hero-video .hero-image {
+    animation: home-hero-from-right 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+@keyframes home-hero-from-left {
+    from {
+        opacity: 0;
+        transform: translate3d(-72px, 0, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes home-hero-from-right {
+    from {
+        opacity: 0;
+        transform: translate3d(86px, 0, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
 .hero .container {
     max-width: 1200px;
 }
@@ -143,9 +221,13 @@
 
 .home-proof-strip {
     overflow: hidden;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    background: #fff;
+    border: none;
+    background: #fbfcfe;
+}
+
+/* Blend the strip into the sections above and below it so no edge shows. */
+.home-proof-strip + .services-section {
+    background-color: #fbfcfe;
 }
 
 .home-proof-marquee {
@@ -783,6 +865,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .hero.home-hero-video .hero-content,
+    .hero.home-hero-video .hero-image {
+        animation: none;
+    }
+
     .hero-art-chips,
     .hero-art-chip {
         animation: none;
